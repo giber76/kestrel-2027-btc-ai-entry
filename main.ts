@@ -19,6 +19,12 @@ const LINE =
 
 const dest = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 
+// The brief caps the line at 180 characters: refuse to emit anything
+// longer, so a future edit can never silently break the gate.
+if (LINE.length > 180) {
+  throw new Error(`line is ${LINE.length} characters, over the 180 cap`);
+}
+
 // In the grader /output is a mount point: create it when it is missing,
 // never remove it and never empty it wholesale.
 mkdirSync(dest, { recursive: true });
